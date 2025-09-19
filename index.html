@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HyperWeb — Сайты, Crypto, Логотипы</title>
+  <meta name="description" content="HyperWeb — разработка Web3-сайтов, крипто-лендингов, логотипов и анимированных идентик. Быстро и надежно." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent1:#7c3aed; --accent2:#06b6d4; --muted:#94a3b8; --glass: rgba(255,255,255,0.04);
+      --maxw:1100px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0; background:linear-gradient(180deg,var(--bg) 0%, #071022 100%); color:#e6eef8; -webkit-font-smoothing:antialiased}
+    .wrap{max-width:var(--maxw); margin:40px auto; padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:48px;height:48px;background:linear-gradient(135deg,var(--accent1),var(--accent2));border-radius:10px;display:grid;place-items:center;font-weight:800}
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:36px}
+    .hero h1{font-size:36px;margin:0 0 12px 0;line-height:1.05}
+    .hero p{color:var(--muted);margin:0 0 18px 0}
+    .cta{display:flex;gap:12px}
+    .btn{background:linear-gradient(90deg,var(--accent1),var(--accent2));border:none;padding:12px 18px;border-radius:12px;color:white;font-weight:600;cursor:pointer}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 16px;border-radius:10px;color:var(--muted);cursor:pointer}
+    .card{background:var(--card);padding:18px;border-radius:14px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+    /* Services */
+    .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:30px}
+    .service{background:var(--glass);padding:16px;border-radius:12px}
+    .service h3{margin:10px 0 6px 0}
+    .service p{margin:0;color:var(--muted);font-size:14px}
+    /* Portfolio */
+    .portfolio{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:26px}
+    .port-item{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:12px}
+    .port-thumb{height:140px;border-radius:10px;background:linear-gradient(135deg,#0b1220,#07102a);display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:600}
+    footer{margin-top:42px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;align-items:center}
+
+    /* Anim logo preview */
+    .anim-logo{width:120px;height:120px;border-radius:18px;display:grid;place-items:center;font-weight:800;transform-origin:center;animation:float 6s ease-in-out infinite}
+    .anim-logo svg{width:100px;height:100px;display:block}
+    .anim-logo .rot{transform-origin:50% 50%;animation:slow-rotate 10s linear infinite}
+    .anim-logo .ring{stroke-width:3;stroke-linecap:round;opacity:0.95;filter:drop-shadow(0 8px 20px rgba(6,182,212,0.18))}
+    .anim-logo .logo-fill{fill:url(#lg1)}
+    .anim-logo .stroke-anim{fill:none;stroke:url(#lg1);stroke-width:2;stroke-dasharray:220;stroke-dashoffset:220;animation:dash 2.6s ease forwards 0.4s}
+    @keyframes float{0%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.03)}100%{transform:translateY(0) scale(1)}}
+    @keyframes slow-rotate{to{transform:rotate(360deg)}}
+    @keyframes dash{to{stroke-dashoffset:0}}
+    @media (prefers-reduced-motion: reduce){.anim-logo, .anim-logo .rot{animation:none}}
+
+    /* Portfolio hover & thumb improvements */
+    .port-item{transition:transform .18s ease, box-shadow .18s ease}
+    .port-item:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(2,6,23,0.6)}
+    .port-thumb{height:140px;border-radius:10px;background:linear-gradient(135deg,#071022,#0b1220);display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:600;position:relative;overflow:hidden;transition:transform .25s ease}
+    .port-thumb .screenshot{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.62);transition:transform .6s ease}
+    .port-thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.0), rgba(0,0,0,0.35))}
+    .port-item a.view{display:inline-block;margin-top:8px;padding:8px 12px;border-radius:8px;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#fff;text-decoration:none;font-weight:600}
+
+    /* Responsive */
+    @media(max-width:900px){.hero{grid-template-columns:1fr;}.wrap{margin:18px}} 
+    .contact-form input,.contact-form textarea{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit;margin-top:8px}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* Accessibility focus */
+    a:focus, button:focus, input:focus, textarea:focus{outline:2px solid rgba(124,58,237,0.28);outline-offset:2px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-label="logo">
+          <img src="./img/0c2624c0-3d6c-420d-85ef-ad83785ad509.png" alt="HyperWeb logo" style="width:48px;height:48px;border-radius:8px;object-fit:cover;box-shadow:0 4px 10px rgba(0,0,0,0.25);"/>
+        </div>
+        <div>
+          <div style="font-weight:700">HyperWeb</div>
+          <div class="small">Сайты • Crypto • Логотипы • PPT</div>
+        </div>
+      </div>
+      <nav class="small" role="navigation" aria-label="Главное меню">
+        <a href="#services">Услуги</a>
+        <a href="#portfolio">Портфолио</a>
+        <a href="#pricing">Цены</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>Создаю Web3 & crypto сайты, логотипы и презентации — быстро и красиво</h1>
+        <p>Landing, dApp-интерфейсы, интеграции wallet, адаптивные сайты и анимированные логотипы. Помогаю вывести ваш проект на новый уровень.</p>
+        <div class="cta">
+          <button class="btn" onclick="openContact()">Заказать проект</button>
+          <button class="ghost" onclick="location.href='#portfolio'">Портфолио</button>
+        </div>
+
+        <div id="services" class="services" style="margin-top:18px">
+          <div class="service card">
+            <strong>Web3 сайты</strong>
+            <p>Интеграция Metamask, WalletConnect, smart-contract взаимодействие, отзывчивый UI.</p>
+          </div>
+          <div class="service card">
+            <strong>Crypto-лендинги</strong>
+            <p>Маркетинговые лендинги для токенсейлов, presale pages и dashboard'ы.</p>
+          </div>
+          <div class="service card">
+            <strong>Обычные сайты</strong>
+            <p>Корпоративные сайты, портфолио, интернет-магазины на CMS или чистом HTML/React.</p>
+          </div>
+          <div class="service card">
+            <strong>Логотипы & анимации</strong>
+            <p>Статичные и анимированные логотипы в SVG/MP4/Lottie — под брендинг и соцсети.</p>
+          </div>
+          <div class="service card">
+            <strong>Презентации PPT</strong>
+            <p>Подготовлю стильные слайды для инвесторов, pitch-deck и демонстраций.</p>
+          </div>
+          <div class="service card">
+            <strong>Поддержка & SEO</strong>
+            <p>Хостинг, деплой, базовая оптимизация и поддержка после релиза.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card" style="display:grid;gap:12px;align-items:center">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="small">Анимированный логотип — пример</div>
+              <div style="font-weight:700">Быстрое брендинг-решение</div>
+            </div>
+
+            <div class="anim-logo" aria-hidden="true">
+              <!-- Improved animated SVG logo: rotating hex with stroke draw + inner mark -->
+              <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HyperWeb animated logo">
+                <defs>
+                  <linearGradient id="lg1" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#7c3aed" />
+                    <stop offset="100%" stop-color="#06b6d4" />
+                  </linearGradient>
+                  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+                    <feMerge>
+                      <feMergeNode in="coloredBlur"/>
+                      <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                  </filter>
+                </defs>
+
+                <g class="rot" filter="url(#glow)">
+                  <!-- filled hex -->
+                  <polygon points="60,12 95,32 95,72 60,92 25,72 25,32" class="logo-fill" />
+                  <!-- animated outer stroke ring (dash) -->
+                  <circle class="stroke-anim" cx="60" cy="52" r="34" />
+                  <!-- inner mark -->
+                  <g transform="translate(0,6)">
+                    <text x="36" y="66" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="28" fill="#ffffff">HW</text>
+                  </g>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div style="border-top:1px solid rgba(255,255,255,0.03);padding-top:12px">
+            <div class="small">Цена старта</div>
+            <div style="font-weight:700;font-size:20px;margin-top:6px">От $250</div>
+            <div class="small" style="margin-top:8px">Мин. время реализации 3–7 дней в зависимости от объема.</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px;padding:12px">
+          <div class="small">Контакты</div>
+          <div style="margin-top:6px;font-weight:700">email@example.com</div>
+          <div class="small" style="margin-top:6px">Или используйте форму ниже — я отвечаю в течение 24 часов.</div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="portfolio">
+      <h2 style="margin-top:34px">Портфолио</h2>
+      <div class="portfolio">
+        <div class="port-item">
+          <a href="https://www.genztoken.space/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
+            <div class="port-thumb" role="img" aria-label="genztoken.space preview">
+              <div class="screenshot" style="background-image:url('./img/genz-thumb.png')"></div>
+              <div class="overlay">genztoken.space</div>
+            </div>
+            <div style="margin-top:8px;font-size:14px">
+              <strong style="font-size:15px">GENZ Token</strong>
+              <div class="small">Presale landing — genztoken.space</div>
+              <a class="view" href="https://www.genztoken.space/" target="_blank" rel="noopener">Открыть сайт</a>
+            </div>
+          </a>
+        </div>
+
+        <div class="port-item">
+          <a href="#" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
+            <div class="port-thumb" role="img" aria-label="nft marketplace preview">
+              <div class="screenshot" style="background-image:url('./img/nft-thumb.png')"></div>
+              <div class="overlay">NFT Marketplace</div>
+            </div>
+            <div style="margin-top:8px;font-size:14px">
+              <strong style="font-size:15px">NFT Market</strong>
+              <div class="small">Интерфейс для торговли NFT</div>
+              <a class="view" href="#" target="_blank" rel="noopener">Открыть demo</a>
+            </div>
+          </a>
+        </div>
+
+        <div class="port-item">
+          <a href="#" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
+            <div class="port-thumb" role="img" aria-label="brandmotion preview">
+              <div class="screenshot" style="background-image:url('./img/brandmotion-thumb.png')"></div>
+              <div class="overlay">BrandMotion</div>
+            </div>
+            <div style="margin-top:8px;font-size:14px">
+              <strong style="font-size:15px">Логотип & анимация</strong>
+              <div class="small">Анимированный логотип для соцсетей</div>
+              <a class="view" href="#" target="_blank" rel="noopener">Смотреть кейс</a>
+            </div>
+          </a>
+        </div>
+
+        <div class="port-item">
+          <a href="#" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
+            <div class="port-thumb" role="img" aria-label="bizcorp preview">
+              <div class="screenshot" style="background-image:url('./img/bizcorp-thumb.png')"></div>
+              <div class="overlay">BizCorp</div>
+            </div>
+            <div style="margin-top:8px;font-size:14px">
+              <strong style="font-size:15px">Корпоративный сайт</strong>
+              <div class="small">Сайт компании + CMS</div>
+              <a class="view" href="#" target="_blank" rel="noopener">Открыть кейс</a>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" style="margin-top:26px">
+      <h2>Простая схема цен</h2>
+      <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+        <div class="card" style="flex:1;min-width:200px">
+          <div class="small">Старт</div>
+          <div style="font-weight:700;font-size:20px;margin-top:8px">$250</div>
+          <div class="small" style="margin-top:6px">Лендинг, статический логотип</div>
+        </div>
+        <div class="card" style="flex:1;min-width:200px">
+          <div class="small">Проект</div>
+          <div style="font-weight:700;font-size:20px;margin-top:8px">$800</div>
+          <div class="small" style="margin-top:6px">Web3 лендинг, базовая интеграция</div>
+        </div>
+        <div class="card" style="flex:1;min-width:200px">
+          <div class="small">Премиум</div>
+          <div style="font-weight:700;font-size:20px;margin-top:8px">$2200</div>
+          <div class="small" style="margin-top:6px">dApp, dashboard, кастомная анимация</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:28px">
+      <h2>Контакты — заказать</h2>
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:12px">
+        <form class="card contact-form" onsubmit="submitForm(event)">
+          <label>Имя</label>
+          <input required name="name" placeholder="Ваше имя" />
+          <label>Почта или Telegram</label>
+          <input required name="email" placeholder="email@example.com или @username" />
+          <label>Услуга</label>
+          <input name="service" placeholder="Например: Web3-лендинг" />
+          <label>Кратко о задаче</label>
+          <textarea name="desc" rows="4" placeholder="Опишите проект, сроки, бюджет"></textarea>
+          <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+            <button class="btn" type="submit">Отправить</button>
+            <div class="small">Или напишите: <a href="mailto:email@example.com" style="color:var(--accent2)">email@example.com</a></div>
+          </div>
+        </form>
+
+        <div class="card">
+          <div class="small">Дополнительно</div>
+          <ul class="small" style="margin-top:10px;padding-left:18px">
+            <li>Быстрое TTF/OTF логотип-ревью</li>
+            <li>Экспорт анимации в MP4 / Lottie</li>
+            <li>Подготовлю PPT для инвестора</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> HyperWeb — Все права защищены</div>
+      <div class="small">Сделать сайт на GitHub Pages / Vercel / Netlify</div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function openContact(){location.href='#contact'}
+    function submitForm(e){e.preventDefault();const f=new FormData(e.target);const name=f.get('name');const mail=f.get('email');const svc=f.get('service');const desc=f.get('desc');
+      // Простая отправка: mailto с телом сообщения
+      const subject = encodeURIComponent('Заявка: '+(svc||'Проект'));
+      const body = encodeURIComponent('Имя: '+name+'
+Контакт: '+mail+'
+Услуга: '+svc+'
+
+Описание:
+'+desc);
+      window.location.href = 'mailto:email@example.com?subject='+subject+'&body='+body;
+    }
+  </script>
+</body>
+</html>
